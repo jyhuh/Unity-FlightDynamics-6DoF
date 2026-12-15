@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Build script now warns explicitly when Unity wrapper verification is skipped.
 
 ### Added
-- GitHub Actions workflow (`.github/workflows/tests.yml`) running the core assertion suite on push to `main` and on pull requests; README test badge now reflects real CI status.
+- README test badge no longer claims a static passing count. (A GitHub Actions workflow to run the suite in CI is proposed in the PR description; it must be added by the repository owner because the GitHub App lacks workflow-file permission.)
 - "Known Limitations" section in README summarizing current modeling scope (single-point landing gear, shared gain table across 400 Hz/50 Hz controllers, static mass properties, no battery-sag/slew-rate modeling, no multi-dimensional aero tables, validation status).
 
 ## [0.1.0] - 2026-11-22
