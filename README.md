@@ -5,11 +5,23 @@
 [![Runtime: .NET Standard 2.1](https://img.shields.io/badge/.NET%20Standard-2.1-512BD4.svg?logo=dotnet)](https://dotnet.microsoft.com/)
 [![Autopilot: Standalone C# & PX4 SITL](https://img.shields.io/badge/Autopilot-Standalone%20C%23%20%7C%20PX4%20v1.15%20SITL-orange.svg?logo=drone)](https://px4.io/)
 [![ROS 2](https://img.shields.io/badge/ROS%202-Humble%20%2B%20Nav2-22314E.svg?logo=ros)](https://www.ros.org/)
-[![Automated Assertions](https://img.shields.io/badge/Tests-240%20Passing-brightgreen.svg)](dotnet/FlightDynamics6DoF.Tests/)
+[![Tests](https://img.shields.io/badge/Tests-assertion%20suite-blue.svg)](dotnet/FlightDynamics6DoF.Tests/)
 
 **FlightDynamics 6-DOF: Drone & UAV Suite** is an engineering-grade aerospace flight dynamics, aerodynamic analysis, and autonomous GNC (Guidance, Navigation, and Control) simulation suite for Unity. Designed for UAV researchers, aerospace engineers, robotics developers, and high-fidelity flight simulator creators, it combines a 5-module offline aerodynamic solver pipeline (CST parametric airfoils, 3D Vortex Lattice Method, and CCBlade BEMT) with a 400 Hz multi-fidelity 6-DOF RK4 physics engine, a **100% standalone built-in C# SO(3)/TECS autopilot**, and a zero-dependency **MAVLink v2 / PX4 SITL / ROS 2 bridge**.
 
 ![FlightDynamics 6-DOF: Drone & UAV Suite Cover](docs/asset-store/images/CoverImage_1950x1300.png)
+
+
+## Known Limitations
+
+Honest scope notes — see [docs/roadmap.md](docs/roadmap.md) for the full backlog:
+
+- **Landing gear is a single-point contact model** (`LandingGearHeightMeters`). Per-gear coordinates, strut spring/damper suspension, nose steering, and differential braking are not yet modeled.
+- **One gain table serves two control rates**: the built-in C# controller (400 Hz) and PX4 SITL (50 Hz) share `AirframeControlParameterTable`, so tuning for one can interfere with the other. Splitting the tables is on the roadmap.
+- **Mass, CG, and inertia are static during a flight**: payload release and fuel/battery burn do not yet update `MassKg`, `CenterOfGravityFrd`, or `Ixx/Iyy/Izz` in real time.
+- **No battery-sag or actuator slew-rate modeling yet**: maximum RPM/thrust does not droop with voltage, and servo/motor rate limits are not applied.
+- **Aerodynamics use the built-in solvers, not multi-dimensional lookup tables**: alpha/beta/Mach/ground-effect table interpolation (JSBSim-style `<table>`) is planned, not present.
+- **Validation status**: an automated assertion suite exists (`dotnet/FlightDynamics6DoF.Tests/`), but published error metrics against reference models (e.g. JSBSim or PX4 iris) are not yet included. Treat absolute accuracy claims accordingly.
 
 ---
 
