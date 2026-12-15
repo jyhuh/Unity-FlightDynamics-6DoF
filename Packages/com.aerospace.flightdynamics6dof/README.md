@@ -26,7 +26,9 @@ Engineering-grade 2-Stage Aerodynamic Analysis & Multi-Fidelity Nonlinear 6-DOF 
 ## Quick Start in Unity Editor
 
 1. **Open the Demo Scene**:
-   - Open `Assets/FlightDynamics6DoF/Demo/Scenes/FlightDynamics6DoF_EngineeringDemo.unity` (or click **`Tools > FlightDynamics 6-DOF > Quick-Build 3D Demo Scene Now`**), then press **Play**.
+   - Open the demo scene, then press **Play**. Path by install type: Asset Store `.unitypackage` import uses `Assets/FlightDynamics6DoF/Demo/Scenes/FlightDynamics6DoF_EngineeringDemo.unity`; a repository clone uses `Assets/Scenes/FlightDynamics6DoF_EngineeringDemo.unity`. Or click **`Tools > FlightDynamics 6-DOF > Quick-Build 3D Demo Scene Now`**.
+   - Pressing Play in an unrelated empty scene does **not** auto-spawn anything; auto-bootstrap is limited to the demo scenes unless your project opts in (see the support page linked below).
+   - Support: https://github.com/jyhuh/Unity-FlightDynamics-6DoF/blob/main/SUPPORT.md
    - In the on-screen **Engineering HUD**, click **`Takeoff`**, **`Start Autonomous Circular Orbit (10m)`**, **`Loiter`**, **`RTL`**, or **`Land`**, and switch live between **`Quad X-450`**, **`Fixed-Wing`**, and **`QuadPlane VTOL`**.
 2. **Open the Unified 6-Step Engineering Workbench**:
    - Open **`Tools > FlightDynamics 6-DOF > Unified 5-Step Engineering Workbench`** (or **`Window > Aerospace > Unified 5-Step Engineering Workbench`**):

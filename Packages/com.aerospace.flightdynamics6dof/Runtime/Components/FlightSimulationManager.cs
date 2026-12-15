@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using FlightDynamics6DoF.Core.Dynamics;
 using FlightDynamics6DoF.Core.Gnc;
 using FlightDynamics6DoF.Core.Math;
@@ -56,12 +57,31 @@ namespace FlightDynamics6DoF.Unity
             }
         }
 
+        /// <summary>
+        /// PlayerPrefs key that opts a project into auto-spawning the demo
+        /// environment when Play is pressed in a scene with no vehicle.
+        /// Set it to 1 to enable; demo scenes are always allowed.
+        /// </summary>
+        public const string AutoBootstrapEmptyScenePlayerPrefsKey = "FlightDynamics6DoF.AutoBootstrapEmptyScene";
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void AutoBootstrapOnPlayIfSceneEmpty()
         {
             var existingVehicle = FindFirstObjectByType<FlightDynamicsVehicle>();
             if (existingVehicle == null)
             {
+                // Never surprise a user by populating their own scene.
+                // Auto-spawn only in this package's demo scenes, or when the
+                // project has explicitly opted in via PlayerPrefs. Anyone
+                // else can use Tools > FlightDynamics 6-DOF > Quick-Build
+                // 3D Demo Scene Now, or call SpawnCompleteSimulationEnvironment.
+                string sceneName = SceneManager.GetActiveScene().name;
+                bool isDemoScene =
+                    sceneName.IndexOf("FlightDynamics6DoF", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    sceneName.IndexOf("EngineeringDemo", StringComparison.OrdinalIgnoreCase) >= 0;
+                bool optedIn = PlayerPrefs.GetInt(AutoBootstrapEmptyScenePlayerPrefsKey, 0) == 1;
+                if (!isDemoScene && !optedIn)
+                    return;
                 Debug.Log("[FlightDynamics6DoF] Empty scene detected on Play — spawning 3D Environment for PX4 SITL (TCP 4560)...");
                 SpawnCompleteSimulationEnvironment(
                     VehicleAirframeCategory.Multirotor,
