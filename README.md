@@ -129,7 +129,11 @@ flowchart TD
 
 ### Option 1: Install as Unity Asset Store Package (`.unitypackage`) or UPM Tarball (`.tgz`)
 1. Import `build/FlightDynamics6DoF_AssetStore_v1.0.0.unitypackage` (`Assets > Import Package > Custom Package...`) or install `build/com.aerospace.flightdynamics6dof-1.0.0.tgz` via Unity Package Manager (`+ > Add package from tarball...`).
-2. Open `Assets/FlightDynamics6DoF/Demo/Scenes/FlightDynamics6DoF_EngineeringDemo.unity` (or click **`Tools > FlightDynamics 6-DOF > Quick-Build 3D Demo Scene Now`**) and press **Play**.
+2. Open the demo scene and press **Play**. Its path depends on how you installed:
+   - Asset Store `.unitypackage` import: `Assets/FlightDynamics6DoF/Demo/Scenes/FlightDynamics6DoF_EngineeringDemo.unity`
+   - Repository clone (Option 2 below): `Assets/Scenes/FlightDynamics6DoF_EngineeringDemo.unity`
+   - Or click **`Tools > FlightDynamics 6-DOF > Quick-Build 3D Demo Scene Now`** in either case.
+   - Pressing Play in an unrelated empty scene does **not** auto-spawn anything; auto-bootstrap is limited to the demo scenes unless your project opts in (see [SUPPORT.md](SUPPORT.md)).
 3. The simulation starts immediately in **Standalone Built-in C# Autopilot Mode** with zero external software required:
    - Click **`Takeoff`**, **`Start Autonomous Circular Orbit (10m)`**, **`Loiter`**, **`RTL`**, or **`Land`** in the top-left Engineering HUD.
    - Switch live between **`Quad X-450`**, **`Fixed-Wing`**, and **`QuadPlane VTOL`** (click **`Takeoff`** on Fixed-Wing for runway ground-roll takeoff, or **`Transition to Fixed-Wing (FW)`** on QuadPlane VTOL).
@@ -217,6 +221,7 @@ We welcome contributions from aerospace engineers, simulation developers, and ro
 - [**Contributing Guidelines**](CONTRIBUTING.md) — Conventional Commits format, branch naming, and automated test requirements.
 - [**Code of Conduct**](CODE_OF_CONDUCT.md) — Contributor Covenant v2.1 standards.
 - [**Issue Tracker**](https://github.com/jyhuh/Unity-FlightDynamics-6DoF/issues) — File bug reports or submit feature requests using our templates.
+- [**Support**](SUPPORT.md) — Where to ask questions, what to include in a bug report, and current support scope.
 
 ---
 

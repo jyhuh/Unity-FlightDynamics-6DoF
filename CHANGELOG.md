@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- Empty-scene auto-bootstrap no longer populates arbitrary scenes on Play. It now runs only in the package demo scenes, or when a project opts in by setting the `FlightDynamics6DoF.AutoBootstrapEmptyScene` PlayerPrefs key to 1. Use the Quick-Build menu or `SpawnCompleteSimulationEnvironment` otherwise.
+- README and package README now state the demo scene path for both install types (`.unitypackage` import vs. repository clone), which differ.
+
+### Added
+- `SUPPORT.md` describing support channels, bug-report contents, and support scope.
+
 ### Fixed
 - `scripts/build-and-package.sh` no longer silently copies a net10.0 DLL (which Unity cannot load) when the Unity netstandard reference or Roslyn compiler is missing; it now fails fast with a clear error. `UNITY_EDITOR` and `CSC_DLL` can be overridden via environment variables.
 - Build script now warns explicitly when Unity wrapper verification is skipped.
